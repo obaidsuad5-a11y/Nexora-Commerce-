@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexoraCommerce — Full-Stack Store & Order Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      Nexora<span>Commerce</span>
+      <span class="api-pill" id="apiStatus">API: Connecting...</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn active" onclick="switchView('store', this)">Storefront</button>
+      <button class="nav-btn" onclick="switchView('cart', this)">Cart (<span id="cartCount">0</span>)</button>
+      <button class="nav-btn" onclick="switchView('orders', this)">Live Orders</button>
+      <button class="nav-btn" onclick="switchView('admin', this)">Admin Panel</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Production Full-Stack Commerce Engine</h1>
+      <p>Powered by Node.js, Express REST API, persistent JSON storage, live inventory deduction, checkout flow, and role-protected admin controls.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 1. STOREFRONT VIEW -->
+    <div id="view-store" class="view-section active">
+      <div class="toolbar">
+        <div class="cat-filters" id="catFilters">
+          <button class="cat-btn active" onclick="filterCategory('All', this)">All</button>
+          <button class="cat-btn" onclick="filterCategory('Laptops', this)">Laptops</button>
+          <button class="cat-btn" onclick="filterCategory('Audio', this)">Audio</button>
+          <button class="cat-btn" onclick="filterCategory('Displays', this)">Displays</button>
+          <button class="cat-btn" onclick="filterCategory('Accessories', this)">Accessories</button>
+          <button class="cat-btn" onclick="filterCategory('Workstations', this)">Workstations</button>
+        </div>
+        <input type="text" id="searchInput" placeholder="Search products..." oninput="loadProducts()" />
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </div>
+
+    <!-- 2. CART & CHECKOUT VIEW -->
+    <div id="view-cart" class="view-section">
+      <div class="panel-box">
+        <h2>Shopping Cart & Checkout</h2>
+        <div id="cartItems"></div>
+        <h3 style="margin-top:16px;color:#00f5d4;">Total: ৳<span id="cartTotal">0</span></h3>
+      </div>
+
+      <div class="panel-box">
+        <h3>Complete Order (POST /api/orders)</h3>
+        <form id="checkoutForm" class="admin-form">
+          <input type="text" id="custName" placeholder="Full Name" required />
+          <input type="email" id="custEmail" placeholder="Email Address" required />
+          <input type="text" id="custAddress" placeholder="Delivery Address (e.g. Dhaka)" required />
+          <button type="submit" class="btn-primary">Place Verified Order</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 3. LIVE ORDERS VIEW -->
+    <div id="view-orders" class="view-section">
+      <div class="panel-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2>Database Order History (GET /api/orders)</h2>
+          <button class="nav-btn" onclick="loadOrders()">Refresh</button>
+        </div>
+        <div id="ordersList"></div>
+      </div>
+    </div>
+
+    <!-- 4. ADMIN PANEL VIEW -->
+    <div id="view-admin" class="view-section">
+      <div class="panel-box">
+        <h2>Admin Inventory & Order Manager</h2>
+        <p style="color:#94a3b8;font-size:0.9rem;margin-top:4px;">Default Demo Admin Passkey: <code>admin123</code></p>
+        <div style="margin-top:12px;">
+          <input type="password" id="adminKeyInput" value="admin123" placeholder="Admin Passkey" />
+        </div>
+
+        <form id="addProductForm" class="admin-form">
+          <input type="text" id="pName" placeholder="Product Name" required />
+          <input type="text" id="pCategory" placeholder="Category (e.g. Laptops)" required />
+          <input type="number" id="pPrice" placeholder="Price (BDT)" min="1" required />
+          <input type="number" id="pStock" placeholder="Stock Qty" min="1" value="10" required />
+          <input type="text" id="pBadge" placeholder="Badge (e.g. New)" value="Featured" />
+          <input type="text" id="pDesc" placeholder="Short description" required />
+          <button type="submit" class="btn-primary">Add to Database</button>
+        </form>
+      </div>
+
+      <div class="panel-box">
+        <h3>Manage Inventory</h3>
+        <div id="adminProductList"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "products": [
+    {
+      "id": 101,
+      "name": "AeroBook Pro 14 Laptop",
+      "category": "Laptops",
+      "price": 98500,
+      "stock": 12,
+      "badge": "Best Seller",
+      "description": "14-inch 2.8K OLED display, 16GB RAM, 512GB NVMe SSD, aluminum chassis."
+    },
+    {
+      "id": 102,
+      "name": "SonicPulse ANC Headphones",
+      "category": "Audio",
+      "price": 12900,
+      "stock": 25,
+      "badge": "New Arrival",
+      "description": "Hybrid active noise cancellation, 45-hour battery life, multipoint Bluetooth 5.4."
+    },
+    {
+      "id": 103,
+      "name": "KeyCraft Mechanical 75%",
+      "category": "Accessories",
+      "price": 7800,
+      "stock": 18,
+      "badge": "Hot",
+      "description": "Hot-swappable tactile switches, RGB per-key backlight, wireless & USB-C."
+    },
+    {
+      "id": 104,
+      "name": "Vision4K Studio Monitor",
+      "category": "Displays",
+      "price": 42000,
+      "stock": 8,
+      "badge": "Pro Pick",
+      "description": "27-inch 4K UHD IPS panel, 99% sRGB, USB-C 90W power delivery."
+    },
+    {
+      "id": 105,
+      "name": "SwiftCharge GaN 100W Hub",
+      "category": "Accessories",
+      "price": 4500,
+      "stock": 30,
+      "badge": "Essential",
+      "description": "4-port GaN fast charger for laptops, tablets, and smartphones."
+    },
+    {
+      "id": 106,
+      "name": "CloudNode Mini PC Server",
+      "category": "Workstations",
+      "price": 56000,
+      "stock": 6,
+      "badge": "Developer Choice",
+      "description": "Compact Ryzen workstation with 32GB DDR5 RAM and dual 2.5GbE LAN."
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "ORD-8421",
+      "customerName": "Tanvir Ahmed",
+      "customerEmail": "tanvir@example.com",
+      "shippingAddress": "Dhanmondi, Dhaka",
+      "items": [
+        { "id": 102, "name": "SonicPulse ANC Headphones", "price": 12900, "qty": 1 }
+      ],
+      "total": 12900,
+      "status": "Confirmed",
+      "createdAt": "2026-12-02T10:30:00.000Z"
+    }
+  ]
+}
